@@ -1,7 +1,7 @@
 # Drago Utils
 
-Small helpers for Nette applications: an `ArrayHash` that converts itself to an array, and conversions
-between camelCase and snake_case.
+Small helpers for Nette applications: an `ArrayHash` that converts itself to an array, conversions
+between camelCase and snake_case, and a rate limiter.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/drago-ex/utils/blob/main/license)
 [![PHP version](https://badge.fury.io/ph/drago-ex%2Futils.svg)](https://badge.fury.io/ph/drago-ex%2Futils)
@@ -51,3 +51,25 @@ CaseConverter::snakeCase('userID');       // user_id
 CaseConverter::camelCase('version_name'); // versionName
 CaseConverter::camelCase('USED_COUNT');   // usedCount
 ```
+
+## RateLimiter
+
+`Drago\Utils\RateLimiter` counts in the cache how many times a subject (an email, an IP address) did something in
+a bucket, in a fixed window that starts with the first hit; it does not depend on the session. The subject is
+hashed, so no personal data lands in the cache keys.
+
+```php
+use Drago\Utils\RateLimiter;
+
+$limiter = new RateLimiter($storage); // Nette\Caching\Storage
+
+if (!$limiter->isAllowed('comment', $ip, 5)) { // at most 5 times
+	// too many
+}
+
+$limiter->hit('comment', $ip, 600);  // the window: 10 minutes from the first hit
+$limiter->clear('sign-in', $email);  // forget the counts, e.g. after a successful sign-in
+```
+
+Register it as a service (`- Drago\Utils\RateLimiter`) only once in a project; a package that cannot be sure
+creates its own instance from `Nette\Caching\Storage`, as above.

@@ -1,6 +1,6 @@
 {
 	"name": "drago-ex/utils",
-	"description": "ArrayHash with conversion to plain arrays (including uppercase keys) and a camelCase to snake_case converter.",
+	"description": "ArrayHash with conversion to plain arrays (including uppercase keys), a camelCase to snake_case converter and a rate limiter in the cache.",
 	"type": "library",
 	"license": "MIT",
 	"authors": [
@@ -11,7 +11,8 @@
 	],
 	"require": {
 		"php": ">=8.3 <9",
-		"nette/utils": "^4.0"
+		"nette/utils": "^4.0",
+		"nette/caching": "^3.3"
 	},
 	"require-dev": {
 		"nette/bootstrap": "^3.2",

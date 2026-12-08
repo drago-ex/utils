@@ -5,9 +5,9 @@ Use this file as package-specific guidance when working in this repository. Keep
 ## Package Overview
 - **Package**: `drago-ex/utils`
 - **Type**: library
-- **Purpose**: Extended ArrayHash with additional methods for converting data to arrays, including support for uppercase keys.
+- **Purpose**: Extended ArrayHash with additional methods for converting data to arrays, including support for uppercase keys; case conversion; a rate limiter in the cache.
 - **PHP**: >=8.3 <9
-- **Runtime dependencies**: nette/utils (^4.0)
+- **Runtime dependencies**: nette/utils (^4.0), nette/caching (^3.3)
 - **License**: MIT
 
 ## Repository Layout
@@ -19,6 +19,7 @@ Use this file as package-specific guidance when working in this repository. Keep
 ## Key Parts
 - `ExtraArrayHash::toArray()` converts nested hashes recursively; `toArrayUpper()` uppercases top-level keys.
 - `CaseConverter::snakeCase()` handles digits and acronyms (`version2Name` becomes `version2_name`, `HTMLParser` becomes `html_parser`). `camelCase()` is its reverse for snake_case column names (`used_count` becomes `usedCount`); input without an underscore stays as it is.
+- `RateLimiter` (fixed window in the cache, namespace `drago.rateLimiter`, subject hashed with sha256 after `trim` + lowercase): a project registers it as a service at most once, because a second registration of the same class breaks autowiring; a package that cannot be sure creates its own instance from `Nette\Caching\Storage`.
 
 ## Dependencies
 
